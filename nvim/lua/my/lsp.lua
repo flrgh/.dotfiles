@@ -32,6 +32,7 @@ local SERVERS = {
   "jsonls",
   "lua_ls",
   "marksman",
+  "mise",
   --[[
   unmaintained
   "nginx_language_server",
