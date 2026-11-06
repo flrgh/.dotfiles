@@ -9,6 +9,7 @@ export DEBUG=${DOTFILES_DEBUG:-0}
 source ./lib/bash/generate.bash
 source ./home/.local/lib/bash/array.bash
 source ./home/.local/lib/bash/ansi.bash
+source ./home/.local/lib/bash/functions/bin-path.bash
 
 rc-init
 
@@ -1105,6 +1106,11 @@ __rc_rust() {
 
     # https://blog.rust-lang.org/2023/03/09/Rust-1.68.0.html#cargos-sparse-protocol
     rc-export CARGO_REGISTRIES_CRATES_IO_PROTOCOL sparse
+
+    local sccache
+    if sccache=$(bin-path sccache); then
+        rc-export RUSTC_WRAPPER "$sccache"
+    fi
 }
 __rc_rust
 

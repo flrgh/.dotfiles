@@ -388,6 +388,11 @@ version = "3.0.5"
 backend = "cargo:minijinja-cli"
 specifiers = ["3.0.5"]
 
+[[tools."cargo:sccache"]]
+version = "0.19.0"
+backend = "cargo:sccache"
+specifiers = ["0.19.0"]
+
 [[tools."cargo:systemd-lsp"]]
 version = "0.2.1"
 backend = "cargo:systemd-lsp"

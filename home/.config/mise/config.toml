@@ -23,6 +23,7 @@
 "cargo:html-to-markdown-cli" = "3.19.0"
 "cargo:inferno" = "0.12.8"
 "cargo:minijinja-cli" = "3.0.5"
+"cargo:sccache" = "0.19.0"
 "cargo:systemd-lsp" = "0.2.1"
 
 "github:AnalogJ/scrutiny" = { version = "0.9.5", asset_pattern = "scrutiny-collector-metrics-linux-amd64", bin = "scrutiny-collector" }
