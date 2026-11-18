@@ -1,14 +1,14 @@
 [tools]
-"aqua:docker/buildx" = "0.38.1"
+"aqua:docker/buildx" = "0.38.2"
 
 "cargo:alacritty" = "0.17.0"
 "cargo:bindgen-cli" = "0.73.2"
-"cargo:cargo-audit" = "0.22.2"
+"cargo:cargo-audit" = "0.23.0"
 "cargo:cargo-bloat" = "0.12.1"
 "cargo:cargo-bp" = "0.6.1"
 "cargo:cargo-cache" = "0.8.3"
 "cargo:cargo-deny" = "0.20.2"
-"cargo:cargo-dist" = "0.32.0"
+"cargo:cargo-dist" = "0.34.0"
 "cargo:cargo-edit" = "0.13.14"
 "cargo:cargo-expand" = "1.0.127"
 "cargo:cargo-local" = "0.4.0"
@@ -20,14 +20,14 @@
 "cargo:cargo-update" = "22.1.1"
 "cargo:cbindgen" = "0.29.4"
 "cargo:cross" = "0.2.5"
-"cargo:html-to-markdown-cli" = "3.19.0"
+"cargo:html-to-markdown-cli" = "3.22.0"
 "cargo:inferno" = "0.12.8"
-"cargo:minijinja-cli" = "3.0.5"
+"cargo:minijinja-cli" = "3.1.0"
 "cargo:sccache" = "0.19.0"
 "cargo:systemd-lsp" = "0.2.1"
 
-"github:AnalogJ/scrutiny" = { version = "0.9.5", asset_pattern = "scrutiny-collector-metrics-linux-amd64", bin = "scrutiny-collector" }
-"github:docker/docker-credential-helpers" = { version = "0.9.12", asset_pattern = "docker-credential-secretservice-*linux-amd64", bin = "docker-credential-secretservice" }
+"github:AnalogJ/scrutiny" = { version = "0.10.0", asset_pattern = "scrutiny-collector-metrics-linux-amd64", bin = "scrutiny-collector" }
+"github:docker/docker-credential-helpers" = { version = "0.9.13", asset_pattern = "docker-credential-secretservice-*linux-amd64", bin = "docker-credential-secretservice" }
 "github:docker/docker-language-server" = { version = "0.20.1", bin = "docker-language-server" }
 
 "go:gitea.dev/tea" = "0.16.0"
@@ -50,21 +50,21 @@
 action-validator = "0.9.0"
 actionlint = "1.7.12"
 age = "1.3.2"
-ast-grep = "0.51.0"
-aws-cli = { version = "2.39.2", symlink_bins = "true" }
+ast-grep = "0.51.2"
+aws-cli = { version = "2.40.0", symlink_bins = "true" }
 bat = "0.26.1"
 bazelisk = "1.30.0"
 bun = "1.4.4"
-cargo-binstall = "1.26.1"
+cargo-binstall = "1.27.0"
 cosign = "3.1.3"
 delta = "0.20.1"
 deno = "2.9.8"
 direnv = "2.38.2"
-fd = "10.5.0"
+fd = "10.5.2"
 fzf = "0.74.4"
 gh = "2.103.3"
 git-cliff = "2.14.2"
-go = "1.27.3"
+go = "1.27.4"
 htmlq = "0.4.0"
 jq = "1.8.2"
 kubectl = "1.37.2"
@@ -72,31 +72,31 @@ lsd = "1.2.0"
 marksman = "2026-02-08"
 ninja = "1.13.2"
 node = "26.10.0"
-opentofu = "1.13.2"
+opentofu = "1.13.9"
 packer = "1.16.2"
 # pnpm's install root contains a `dist/` directory, and mise seems to think
 # this is an executable, causing it to shadow `cargo-dist`'s `dist` bin.
 # Enabling `symlink_bins` fixes the `dist/` overreach but breaks the pnpm bin
 # link for some reason, so we have to symlink it ourself :(
-pnpm = { version = "12.17.0", symlink_bins = "true", postinstall = 'ln -sfn ../pnpm "$MISE_TOOL_INSTALL_PATH/.mise-bins/pnpm"' }
-promtool = "3.15.1"
+pnpm = { version = "12.19.0", symlink_bins = "true", postinstall = 'ln -sfn ../pnpm "$MISE_TOOL_INSTALL_PATH/.mise-bins/pnpm"' }
+promtool = "3.16.0"
 python = "3.15.2"
 ripgrep = "15.2.0"
 shellcheck = "0.11.0"
 shfmt = "3.14.1"
 stylua = "2.6.0"
 terraform-ls = "0.39.1"
-tmux = "3.7c"
+tmux = "3.8"
 tokei = "15.0.0"
-tombi = "1.9.8"
-tree-sitter = "0.27.1"
-usage = { version = "7.1.4", workflow = "publish-cli.yml" }
-uv = "0.13.6"
+tombi = "1.11.2"
+tree-sitter = "0.27.2"
+usage = { version = "7.3.0", workflow = "publish-cli.yml" }
+uv = "0.13.7"
 vivid = "0.11.1"
 xh = "0.26.3"
 yamlfmt = "0.21.0"
-yq = "4.54.1"
-zig = "0.17.0"
+yq = "4.54.3"
+zig = "0.17.1"
 zls = "0.17.0"
 
 
