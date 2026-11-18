@@ -131,7 +131,7 @@ COMMON := \
 	user-repos
 
 COMMON_UPDATE := \
-	cargo-update \
+	rust-update \
 	mise-update \
 	os-packages-update \
 	rust-update
