@@ -4,16 +4,17 @@ OBS_FLATPAK := md.obsidian.Obsidian
 OBS_SOCK_LINK := /run/user/$(UID)/.obsidian-cli.sock
 OBS_SOCK_TARGET = /run/user/$(UID)/.flatpak/$(OBS_FLATPAK)/xdg-run/.obsidian-cli.sock
 OBS_CONFIG_FILE := $(HOME)/.config/obsidian/obsidian.json
-OBS_CONFIG = $(file <$(OBS_CONFIG_FILE))
 OBS_CLI_SRC := $(HOME)/.local/share/flatpak/app/$(OBS_FLATPAK)/current/active/files/obsidian-cli
 OBS_CLI := $(HOME)/.local/bin/obsidian
 
 
 $(OBS_SOCK_LINK): $(OBS_MAKEFILE)
-	if [[ ! -S $(OBS_SOCK_LINK) ]]; then \
-		ln -svf "$(OBS_SOCK_TARGET)" "$(OBS_SOCK_LINK)"; \
+	ln -svf "$(OBS_SOCK_TARGET)" "$@"
+	touch -h "$@"
+	# $(OBS_SOCK_TARGET) might not exist if obsidian isn't currently running
+	if [[ -e "$(OBS_SOCK_TARGET)" ]]; then \
+		touch -h "$(OBS_SOCK_TARGET)"; \
 	fi
-	touch "$(OBS_SOCK_LINK)"
 
 
 $(OBS_CONFIG_FILE):
@@ -25,16 +26,16 @@ $(OBS_CLI_SRC): $(PKG)/flatpak.apps.installed
 
 
 # symlink flatpak-installed CLI into ~/.local/bin
-$(OBS_CLI): $(OBS_CLI_SRC)
+$(OBS_CLI): $(OBS_CLI_SRC) $(OBS_MAKEFILE)
 	ln -sfv "$(OBS_CLI_SRC)" "$@"
 
 
 # enable CLI access in user-level config file
 .PHONY: .obsidian-config
-.obsidian-config: $(OBS_CONFIG_FILE)
-	_conf='$(OBS_CONFIG)'; if [[ $$(jq -r .cli <<< "$$_conf") != 'true' ]]; then \
-		jq -r <<< "$$_conf" >/dev/null \
-		&& jq -r '.cli = true' <<< "$$_conf" > "$(OBS_CONFIG_FILE)"; \
+.obsidian-config: $(OBS_CONFIG_FILE) $(OBS_MAKEFILE)
+	OBS_CONFIG=$$(jq -r < "$(OBS_CONFIG_FILE)"); \
+	if [[ $$(jq -r .cli <<< "$$OBS_CONFIG" ) != 'true' ]]; then \
+		jq -r '.cli = true' <<< "$$OBS_CONFIG" > "$(OBS_CONFIG_FILE)"; \
 	fi
 
 
