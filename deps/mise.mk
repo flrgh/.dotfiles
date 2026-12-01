@@ -1,5 +1,6 @@
 MISE_MAKEFILE := $(lastword $(MAKEFILE_LIST))
 MISE_CONFIGS := mise.toml home/.config/mise/config.toml
+MISE_LOCKFILES := mise.lock home/.config/mise/mise.lock
 MISE_PKG := .mise-packages
 MISE_SHIMS: .mise-shims
 
@@ -67,6 +68,10 @@ $(MISE_DEPS): $(DEP_INSTALLED)/$(MISE_SHIMS)
 $(DEP)/mise: $(DEP_INSTALLED)/mise $(DEP_VERSION)/mise $(MISE_DEPS)
 
 
+$(MISE_LOCKFILES): $(MISE_CONFIGS) $(MISE)
+	$(MISE) lock --upgrade
+	$(MISE) lock --upgrade --global
+
 .PHONY: mise
 mise: $(DEP)/mise
 
@@ -76,12 +81,11 @@ mise: $(DEP)/mise
 	$(SCRIPT)/mise-self-update
 	$(MISE) upgrade --bump --yes
 	$(MISE) prune --yes
-	$(MISE) lock --global
 	$(SCRIPT)/mise-shims
 
 
 .PHONY: mise-update
-mise-update: .mise-update
+mise-update: .mise-update .WAIT $(MISE_LOCKFILES)
 
 
 .PHONY: clean-mise

@@ -13,8 +13,8 @@ readonly MIN_DAYS=7
 readonly MIN_AGE=$(( EPOCHSECONDS - (MIN_DAYS * 60 * 60 * 24) ))
 
 tag_gt() {
-    local lhs=${1:?};
-    local rhs=${2:?};
+    local lhs=${1:?}
+    local rhs=${2:?}
 
     local -i lhs_segment=${lhs%%.*}
     local -i rhs_segment=${rhs%%.*}
@@ -34,6 +34,15 @@ tag_gt() {
 }
 
 main() {
+    local current
+    current=$(mise version --quiet | sed -nre 's/^([0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}).*/\1/p')
+
+    if [[ -n ${current:-} ]] && tag_gt "$current" "2026.9.16"; then
+        echo "current version of mise supports '--minimum-release-age'"
+        mise self-update --yes --minimum-release-age "${MIN_DAYS}d"
+        return
+    fi
+
     local version
     version=$(
         gh-helper get-stable-releases "$REPO" \
@@ -66,9 +75,6 @@ main() {
         return 1
     fi
 
-
-    local current
-    current=$(mise version --quiet | sed -nre 's/^([0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}).*/\1/p')
 
     if [[ $current == "$version" ]]; then
         echo "mise is already up to date at $current"
