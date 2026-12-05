@@ -14,7 +14,7 @@ $(BUILD)/zsa-udev-rule: ./scripts/zsa-udev-rule
 	./scripts/zsa-udev-rule > $@
 
 /etc/udev/rules.d/50-zsa.rules: $(BUILD)/zsa-udev-rule $(BUILD)/zsa-group
-	sudo install $(BUILD)/zsa-udev-rule $@
+	sudo install --mode=0644 $(BUILD)/zsa-udev-rule $@
 
 $(BUILD)/keymapp/%:
 	./scripts/download-keymapp
