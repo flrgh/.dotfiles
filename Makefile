@@ -76,6 +76,7 @@ include deps/ssh.mk
 include deps/secrets.mk
 include deps/obsidian.mk
 include deps/alias.mk
+include deps/ac-power.mk
 
 
 $(DEP)/bazel: $(DEP)/bazelisk
@@ -113,6 +114,7 @@ $(DEP)/nerd-fonts: $(SCRIPT)/install-nerd-fonts
 
 
 COMMON := \
+	ac-power \
 	bash \
 	curl \
 	docker \

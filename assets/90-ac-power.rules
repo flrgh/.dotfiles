@@ -1,0 +1,11 @@
+SUBSYSTEM!="power_supply", GOTO="ac_power_end"
+ENV{POWER_SUPPLY_TYPE}!="Mains", GOTO="ac_power_other"
+
+TAG+="systemd", ENV{SYSTEMD_ALIAS}+="/sys/subsystem/power_supply/devices/ac"
+ENV{POWER_SUPPLY_ONLINE}=="0", ENV{SYSTEMD_READY}="0"
+GOTO="ac_power_end"
+
+LABEL="ac_power_other"
+ACTION=="change", RUN+="/usr/bin/udevadm trigger --action=change --subsystem-match=power_supply --attr-match=type=Mains"
+
+LABEL="ac_power_end"

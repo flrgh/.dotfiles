@@ -1,0 +1,4 @@
+[Unit]
+Description=AC Power
+BindsTo=sys-subsystem-power_supply-devices-ac.device
+After=sys-subsystem-power_supply-devices-ac.device
