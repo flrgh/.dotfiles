@@ -83,6 +83,11 @@ update-user-signing-key() {
     for pubkey in ~/.ssh/*.pub; do
         [[ -e $pubkey ]] || continue
 
+        # TODO: remove me after finished rotating keys
+        if [[ $pubkey = *.old.* ]]; then
+            continue
+        fi
+
         pubkey_id=$(pubkey-id "$pubkey") || continue
         if grep -qxF -- "$pubkey_id" <<<"$approved"; then
             echo "[signing-key] matched github approved key in $pubkey"
