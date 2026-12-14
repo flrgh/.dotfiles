@@ -1,0 +1,7 @@
+{
+  "name": "mise-npm-install",
+  "private": true,
+  "dependencies": {
+    "gh-actions-language-server": "0.0.3"
+  }
+}
