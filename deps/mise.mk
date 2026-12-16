@@ -56,7 +56,7 @@ $(MISE_DEP_INSTALLED): $(DEP_INSTALLED)/$(MISE_PKG)
 	@$(TOUCH) --reference $(call mise_where,$@) $@
 
 
-$(DEP_VERSION)/$(MISE_PKG): $(DEP_INSTALLED)/$(MISE_PKG)
+$(DEP_VERSION)/$(MISE_PKG): $(DEP_VERSION) $(DEP_INSTALLED) $(DEP_INSTALLED)/$(MISE_PKG)
 	$(MISE) list --yes --current --no-header \
 		| while read -r pkg ver _; do echo "$$ver" > "$(DEP_VERSION)/$${pkg##*[:/]}"; done
 	$(TOUCH) $@
