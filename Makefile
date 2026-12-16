@@ -41,8 +41,12 @@ symlinks:
 	@./scripts/cleanup-symlinks
 	@./scripts/create-symlinks
 
+.PHONY: cache-clean
+cache-clean:
+	uv cache prune
+
 .PHONY: .setup
-.setup: | rm-old-files $(CREATE_DIRS) symlinks
+.setup: | cache-clean rm-old-files $(CREATE_DIRS) symlinks
 
 
 ALL_DEPS =
