@@ -12,6 +12,10 @@ readonly REPO=jdx/mise
 readonly MIN_DAYS=7
 readonly MIN_AGE=$(( EPOCHSECONDS - (MIN_DAYS * 60 * 60 * 24) ))
 
+get_version() {
+    mise version --quiet | sed -nre 's/^([0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}).*/\1/p'
+}
+
 tag_gt() {
     local lhs=${1:?}
     local rhs=${2:?}
@@ -33,13 +37,26 @@ tag_gt() {
     fi
 }
 
+set_min_version() {
+    local version=${1:-}
+    if [[ -z ${version:-} ]]; then
+        version=$(get_version)
+    fi
+
+    local conf; conf=$(realpath ~/.config/mise/config.toml)
+
+    sed -r -i \
+        -e "s/min_version = .*/min_version = \"${version}\"/" \
+        "$conf"
+}
+
 main() {
-    local current
-    current=$(mise version --quiet | sed -nre 's/^([0-9]{4}\.[0-9]{1,2}\.[0-9]{1,2}).*/\1/p')
+    local current; current=$(get_version)
 
     if [[ -n ${current:-} ]] && tag_gt "$current" "2026.9.16"; then
         echo "current version of mise supports '--minimum-release-age'"
         mise self-update --yes --minimum-release-age "${MIN_DAYS}d"
+        set_min_version
         return
     fi
 
@@ -87,6 +104,7 @@ main() {
     echo "Updating mise from $current to $version (newest release >= ${MIN_DAYS}d old)"
 
     mise self-update --yes "$version"
+    set_min_version "$version"
 }
 
 main "$@"
